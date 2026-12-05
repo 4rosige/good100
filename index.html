@@ -315,7 +315,7 @@ renderWordCount('관리자 연결 중');
 syncAdminWords();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAdminWords()});
 setInterval(()=>{if(!document.hidden&&!active)syncAdminWords()},60000);
-$('form').addEventListener('submit',play);$('start').addEventListener('click',start);$('humanFirst').addEventListener('click',()=>chooseFirst(true));$('aiFirst').addEventListener('click',()=>chooseFirst(false));$('settingsToggle').remove();$('settings').remove();$('level').addEventListener('change',()=>{if(active)add('단계 변경은 다음 새 게임부터 적용돼.',false,true)});$('status').textContent='오프라인 사전 준비 완료 · 단계를 선택하고 새 게임을 시작하세요.';add('👋 환영해! 먼저 ⛶ 전체화면 버튼을 누른 뒤 1~10단계를 선택하고 새 게임을 눌러 줘.\n게임 도중 전체화면에서 나가면 즉시 AI 승리야.\n\n10단계는 500개 성공 도전! AI가 모르는 끝말은 사용자에게 단어를 물어봐.\n게임 규칙: ㄹ·ㄴ을 ㅇ으로 바꿔 이어도 돼! (로→오, 노→오)');paintTime(15);lock(true);
+$('form').addEventListener('submit',play);$('start').addEventListener('click',start);$('humanFirst').addEventListener('click',()=>chooseFirst(true));$('aiFirst').addEventListener('click',()=>chooseFirst(false));$('settingsToggle')?.remove();$('settings')?.remove();$('level').addEventListener('change',()=>{if(active)add('단계 변경은 다음 새 게임부터 적용돼.',false,true)});$('status').textContent='오프라인 사전 준비 완료 · 단계를 선택하고 새 게임을 시작하세요.';add('👋 환영해! 먼저 ⛶ 전체화면 버튼을 누른 뒤 1~10단계를 선택하고 새 게임을 눌러 줘.\n게임 도중 전체화면에서 나가면 즉시 AI 승리야.\n\n10단계는 500개 성공 도전! AI가 모르는 끝말은 사용자에게 단어를 물어봐.\n게임 규칙: ㄹ·ㄴ을 ㅇ으로 바꿔 이어도 돼! (로→오, 노→오)');paintTime(15);lock(true);
 
 let playerToken='',playerName='',playerIdle,idleUntil=0,matchKey='',matchStarted=0;
 async function playerApi(action,fields){const res=await fetch(CERT_EMAIL_ENDPOINT,{method:'POST',body:new URLSearchParams({action,...fields})});const data=await res.json();if(!data.ok)throw Error(data.error||'서버 오류');return data;}
